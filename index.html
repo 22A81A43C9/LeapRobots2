@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Leap Robots | Build Future Makers</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+	<style>
+		:root {
+			--ink: #0f1728;
+			--midnight: #0a223a;
+			--marine: #0f4b7c;
+			--sky: #27b4e3;
+			--mint: #40d9bf;
+			--warm: #ffd38b;
+			--panel: #f2f7fb;
+			--text: #d8e9f4;
+			--text-dark: #193048;
+			--line: rgba(216, 233, 244, 0.17);
+			--radius: 18px;
+		}
+
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+		}
+
+		body {
+			font-family: "Sora", sans-serif;
+			min-height: 100vh;
+			background:
+				radial-gradient(circle at 8% 12%, rgba(64, 217, 191, 0.2), transparent 36%),
+				radial-gradient(circle at 92% 18%, rgba(39, 180, 227, 0.25), transparent 42%),
+				linear-gradient(140deg, #071423 0%, #0a223a 46%, #114f82 100%);
+			color: var(--text);
+			line-height: 1.6;
+		}
+
+		.hero {
+			max-width: 1200px;
+			margin: 0 auto;
+			padding: 24px 22px 72px;
+		}
+
+		nav {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			border: 1px solid var(--line);
+			background: rgba(7, 20, 35, 0.52);
+			backdrop-filter: blur(8px);
+			padding: 14px 18px;
+			border-radius: 999px;
+			animation: floatIn 650ms ease-out;
+		}
+
+		.logo {
+			font-family: "Space Grotesk", sans-serif;
+			font-weight: 700;
+			font-size: 1rem;
+			letter-spacing: 1.1px;
+			text-transform: uppercase;
+		}
+
+		.logo span {
+			color: var(--mint);
+		}
+
+		.nav-links {
+			display: flex;
+			gap: 18px;
+			list-style: none;
+		}
+
+		.nav-links a {
+			text-decoration: none;
+			color: var(--text);
+			font-size: 0.92rem;
+			opacity: 0.9;
+			transition: opacity 0.2s ease;
+		}
+
+		.nav-links a:hover {
+			opacity: 1;
+		}
+
+		.nav-btn {
+			text-decoration: none;
+			color: var(--ink);
+			background: linear-gradient(90deg, var(--mint), #6ff7e0);
+			font-weight: 700;
+			padding: 10px 16px;
+			border-radius: 999px;
+		}
+
+		.hero-grid {
+			display: grid;
+			grid-template-columns: 1.08fr 0.92fr;
+			gap: 30px;
+			margin-top: 40px;
+			align-items: center;
+		}
+
+		.hero-copy h1 {
+			font-size: clamp(2rem, 5vw, 4.1rem);
+			line-height: 1.05;
+			font-weight: 800;
+			max-width: 13ch;
+			animation: rise 750ms ease-out both;
+		}
+
+		.hero-copy p {
+			margin-top: 16px;
+			font-size: 1rem;
+			max-width: 52ch;
+			color: rgba(216, 233, 244, 0.89);
+			animation: rise 900ms ease-out both;
+		}
+
+		.hero-actions {
+			margin-top: 24px;
+			display: flex;
+			gap: 12px;
+			flex-wrap: wrap;
+			animation: rise 1050ms ease-out both;
+		}
+
+		.btn {
+			text-decoration: none;
+			font-weight: 700;
+			font-size: 0.95rem;
+			padding: 11px 18px;
+			border-radius: 12px;
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+		}
+
+		.btn-primary {
+			color: var(--ink);
+			background: linear-gradient(90deg, var(--warm), #ffe4af);
+		}
+
+		.btn-secondary {
+			border: 1px solid var(--line);
+			color: var(--text);
+			background: rgba(255, 255, 255, 0.03);
+		}
+
+		.hero-card {
+			background: linear-gradient(160deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.03));
+			border: 1px solid var(--line);
+			border-radius: var(--radius);
+			padding: 24px;
+			box-shadow: 0 22px 40px rgba(0, 0, 0, 0.24);
+			animation: rise 850ms ease-out both;
+		}
+
+		.hero-card h3 {
+			font-size: 1.1rem;
+			margin-bottom: 10px;
+		}
+
+		.hero-list {
+			list-style: none;
+			display: grid;
+			gap: 10px;
+			margin-top: 14px;
+		}
+
+		.hero-list li {
+			padding: 10px 12px;
+			border-radius: 10px;
+			background: rgba(255, 255, 255, 0.05);
+			border: 1px solid rgba(255, 255, 255, 0.08);
+			font-size: 0.92rem;
+		}
+
+		.stats {
+			margin-top: 34px;
+			display: grid;
+			grid-template-columns: repeat(4, minmax(120px, 1fr));
+			gap: 12px;
+		}
+
+		.stat {
+			background: rgba(255, 255, 255, 0.05);
+			border: 1px solid var(--line);
+			border-radius: 14px;
+			padding: 14px;
+			animation: rise 900ms ease-out both;
+		}
+
+		.stat strong {
+			display: block;
+			font-size: 1.25rem;
+			color: #eaf7ff;
+		}
+
+		main {
+			max-width: 1200px;
+			margin: 0 auto;
+			padding: 0 22px 60px;
+		}
+
+		.section-title {
+			font-size: clamp(1.4rem, 3vw, 2rem);
+			color: #eff8ff;
+			margin-bottom: 16px;
+		}
+
+		.cards {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 14px;
+		}
+
+		.card {
+			padding: 22px;
+			background: linear-gradient(180deg, #f9fdff 0%, #edf5fb 100%);
+			border-radius: var(--radius);
+			color: var(--text-dark);
+			box-shadow: 0 12px 26px rgba(7, 20, 35, 0.2);
+			transform: translateY(14px);
+			opacity: 0;
+			animation: stagger 650ms ease-out forwards;
+		}
+
+		.card:nth-child(2) {
+			animation-delay: 120ms;
+		}
+
+		.card:nth-child(3) {
+			animation-delay: 240ms;
+		}
+
+		.card h3 {
+			font-size: 1.08rem;
+			margin-bottom: 10px;
+		}
+
+		.card p {
+			font-size: 0.95rem;
+		}
+
+		.cta {
+			margin-top: 34px;
+			background: linear-gradient(120deg, rgba(64, 217, 191, 0.2), rgba(255, 211, 139, 0.2));
+			border: 1px solid var(--line);
+			border-radius: var(--radius);
+			padding: 24px;
+			display: flex;
+			justify-content: space-between;
+			gap: 16px;
+			align-items: center;
+			flex-wrap: wrap;
+		}
+
+		.cta h2 {
+			font-size: clamp(1.2rem, 2.4vw, 1.8rem);
+		}
+
+		.contact {
+			font-size: 0.95rem;
+			color: rgba(216, 233, 244, 0.92);
+			margin-top: 8px;
+		}
+
+		footer {
+			max-width: 1200px;
+			margin: 14px auto 34px;
+			padding: 0 22px;
+			font-size: 0.86rem;
+			color: rgba(216, 233, 244, 0.62);
+		}
+
+		@keyframes rise {
+			from {
+				opacity: 0;
+				transform: translateY(16px);
+			}
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		@keyframes floatIn {
+			from {
+				opacity: 0;
+				transform: translateY(-8px);
+			}
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		@keyframes stagger {
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		@media (max-width: 980px) {
+			.hero-grid {
+				grid-template-columns: 1fr;
+			}
+
+			.stats {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+			}
+
+			.cards {
+				grid-template-columns: 1fr;
+			}
+		}
+
+		@media (max-width: 760px) {
+			nav {
+				border-radius: 16px;
+				padding: 14px;
+				flex-wrap: wrap;
+				gap: 10px;
+			}
+
+			.nav-links {
+				width: 100%;
+				justify-content: space-between;
+			}
+
+			.nav-btn {
+				width: 100%;
+				text-align: center;
+				justify-content: center;
+			}
+		}
+	</style>
+</head>
+<body>
+	<header class="hero">
+		<nav>
+			<div class="logo">Leap <span>Robots</span></div>
+			<ul class="nav-links">
+				<li><a href="#programs">Programs</a></li>
+				<li><a href="#kits">Kits</a></li>
+				<li><a href="#contact">Contact</a></li>
+			</ul>
+			<a class="nav-btn" href="#contact">Book A Demo</a>
+		</nav>
+
+		<div class="hero-grid">
+			<div class="hero-copy">
+				<h1>Robotics Learning That Feels Like Adventure.</h1>
+				<p>
+					Leap Robots helps schools and families turn curiosity into real engineering skills.
+					From beginner coding blocks to advanced robotics systems, students learn by building,
+					testing, and launching their own creations.
+				</p>
+				<div class="hero-actions">
+					<a class="btn btn-primary" href="#programs">Explore Programs</a>
+					<a class="btn btn-secondary" href="#kits">See Robot Kits</a>
+				</div>
+			</div>
+
+			<aside class="hero-card">
+				<h3>What We Deliver</h3>
+				<p>End-to-end robotics ecosystem for classrooms, clubs, and home learners.</p>
+				<ul class="hero-list">
+					<li>Curriculum aligned STEM Labs</li>
+					<li>DIY Robot Kits with guided projects</li>
+					<li>LeapcodeX coding pathways</li>
+					<li>Mentor support and progress tracking</li>
+				</ul>
+			</aside>
+		</div>
+
+		<div class="stats">
+			<div class="stat"><strong>150+</strong>Partner Schools</div>
+			<div class="stat"><strong>20k+</strong>Student Projects</div>
+			<div class="stat"><strong>97%</strong>Retention Rate</div>
+			<div class="stat"><strong>12</strong>City Presence</div>
+		</div>
+	</header>
+
+	<main>
+		<section id="programs">
+			<h2 class="section-title">Programs Designed For Every Stage</h2>
+			<div class="cards">
+				<article class="card">
+					<h3>Robotics Labs</h3>
+					<p>In-school lab setup, teacher training, and project-based sessions from Grade 1 to Grade 10.</p>
+				</article>
+				<article class="card" id="kits">
+					<h3>DIY Smart Kits</h3>
+					<p>Hands-on kits covering sensors, motion, AI basics, and electronics through playful challenges.</p>
+				</article>
+				<article class="card">
+					<h3>LeapcodeX Platform</h3>
+					<p>Gamified coding journeys with milestones, tournaments, and custom dashboards for institutions.</p>
+				</article>
+			</div>
+		</section>
+
+		<section class="cta" id="contact">
+			<div>
+				<h2>Bring Leap Robots to your school or learning center.</h2>
+				<p class="contact">info@leaprobots.com | +91 8074143384</p>
+			</div>
+			<a class="btn btn-primary" href="mailto:info@leaprobots.com">Start Conversation</a>
+		</section>
+	</main>
+
+	<footer>&copy; 2026 Leap Robots. Crafted for future inventors.</footer>
+</body>
+</html>
